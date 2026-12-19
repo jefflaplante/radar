@@ -43,8 +43,13 @@ All NOAA `unitCodes` are converted (`degF`, `wph` → mph, `inHg`, `mi`).
 ```bash
 git clone https://github.com/jefflaplante/radar.git
 cd radar
-go build -o ~/.local/bin/radar ./cmd/radar
+make install        # builds with baked version info, installs to ~/.local/bin
 ```
+
+Targets: `make help` lists them — `build`, `install` (`BINDIR=...` to
+override, default `~/.local/bin`), `uninstall`, `test`, `vet`, `fmt`,
+`tidy`, `clean`. Plain `go build -o ~/.local/bin/radar ./cmd/radar`
+also works; `radar version` then shows `0.1.0` instead of a git tag.
 
 State (one JSON file) lives in `~/.local/share/radar/` by default; override
 with `--dir` or `$RADAR_DIR`. Nothing else is written.

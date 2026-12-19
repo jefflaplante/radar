@@ -16,8 +16,16 @@ import (
 	"github.com/jefflaplante/aegis-plugin-sdk/schema"
 )
 
-// Version is the plugin version, reported in the manifest.
-const Version = "0.1.0"
+// Version is the plugin version, reported in the manifest. A var so a
+// build can bake its own (see the Makefile); the value stays semver.
+var Version = "0.1.0"
+
+// Commit and BuildDate are baked by the Makefile; defaults keep
+// plain `go build` honest.
+var (
+	Commit    = "none"
+	BuildDate = "unknown"
+)
 
 // pluginNow is the clock, replaced in tests.
 var pluginNow = time.Now

@@ -25,7 +25,7 @@ func main() {
 	dirFlag := ""
 	root.PersistentFlags().StringVar(&dirFlag, "dir", "", "State directory (default ~/.local/share/radar, or $RADAR_DIR)")
 
-	root.AddCommand(conduitCmd())
+	root.AddCommand(conduitCmd(), versionCmd())
 
 	if err := root.Execute(); err != nil {
 		os.Exit(1)
@@ -51,3 +51,15 @@ func conduitCmd() *cobra.Command {
 }
 
 var _ = fmt.Sprintf
+
+// versionCmd prints the version; the Makefile bakes a richer one.
+func versionCmd() *cobra.Command {
+	return &cobra.Command{
+		Use:   "version",
+		Short: "Print the version",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			fmt.Fprintf(cmd.OutOrStdout(), "radar %s (commit %s, built %s)\n", radar.Version, radar.Commit, radar.BuildDate)
+			return nil
+		},
+	}
+}
