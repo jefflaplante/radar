@@ -117,7 +117,16 @@ func (s *server) refresh(ctx context.Context, st *State) error {
 	}
 	obss := make([]ObsState, 0, len(st.Stations))
 	for _, id := range st.Stations {
-		o, err := c.fetchObs(ctx, id)
+		// Reuse the name an earlier fetch read, so a round asks one
+		// request per station.
+		known := ""
+		for _, prev := range st.Obss {
+			if prev.Station == id && prev.Err == "" && prev.Name != "" {
+				known = prev.Name
+				break
+			}
+		}
+		o, err := c.fetchObs(ctx, id, known)
 		if err != nil {
 			obss = append(obss, ObsState{Station: id, Err: errLine(err.Error())})
 			continue

@@ -129,9 +129,10 @@ func num(p **float64, v any) {
 
 // fetchObs reads the latest observation of one station and converts it
 // by unitCode, so a station that reports in other units still lands
-// right. A station with no recent report returns a refusal: the caller
-// records it and goes on.
-func (c *Client) fetchObs(ctx context.Context, station string) (obs, error) {
+// right. knownName is the name read on an earlier fetch: when it is not
+// empty, the station resource is not asked again. A station with no
+// recent report returns a refusal: the caller records it and goes on.
+func (c *Client) fetchObs(ctx context.Context, station, knownName string) (obs, error) {
 	u := apiBase + "stations/" + url.PathEscape(station) + "/observations/latest"
 	res, err := c.httpGet(ctx, u)
 	if err != nil {
@@ -171,10 +172,14 @@ func (c *Client) fetchObs(ctx context.Context, station string) (obs, error) {
 		return obs{}, fmt.Errorf("no observation for %s", station)
 	}
 	// The station's place name comes from the station resource itself;
-	// the observation payload does not carry it.
-	name := ""
-	if stRes, err := c.stationName(ctx, station); err == nil {
-		name = stRes
+	// the observation payload does not carry it. A name known from an
+	// earlier fetch is reused, so a tick asks one request per station,
+	// not two.
+	name := knownName
+	if name == "" {
+		if n, err := c.stationName(ctx, station); err == nil {
+			name = n
+		}
 	}
 	o := obs{
 		Station:   station,
