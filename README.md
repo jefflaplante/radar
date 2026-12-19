@@ -58,11 +58,39 @@ with `--dir` or `$RADAR_DIR`. Nothing else is written.
 
 ```bash
 radar --dir /tmp/radar-test conduit manifest   # the plugin protocol, by hand
+radar selftest                                 # try the whole install, no env vars or flags
 ```
 
 The `conduit` subcommand serves the plugin protocol over stdin/stdout
 (`manifest`, `call <tool>`, `view <name>`). You don't run it by hand —
 that's the gateway's job.
+
+`selftest` is the one to run after `make install`. It exercises
+everything the plugin can do, in process, asking NOAA for real: the
+manifest, every tool (with the CLI origin, `set_station` called with
+the current station so it tests the write path without moving
+anything) and every view drawn in full. One line per check, exit 0
+when all are green:
+
+```
+$ radar selftest
+radar selftest — plugin radar v0.1.0, protocol 1, 5 tools, 3 views
+
+call status      ok     0.0s  Radar KATX, stations KAWO, KBVS, KNUW. ...
+call fetch       ok     0.7s  Radar KATX loop updated 2m ago. ...
+call set_station ok     0.2s  Radar KATX, stations KAWO, KBVS, KNUW; fetched just now. ...
+call tick        ok     0.0s  Timer round. (next in 330s) ...
+call paths       ok     0.0s  radar 0.1.0 paths ...
+view loop        ok     0.0s  "Radar loop" span 1, 3 nodes
+view now         ok     0.0s  "Surface obs" span 1, 17 nodes
+view stations_sheet ok  0.0s  "Stations" span 0, 29 nodes
+
+all 8 checks green in 0.9s — NOAA asked for real.
+```
+
+No environment variables, no paths, no flags — the same state file
+the gateway's plugin uses (`~/.local/share/radar`, or `--dir` to aim
+it elsewhere).
 
 ## Conduit setup
 
