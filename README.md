@@ -82,7 +82,7 @@ call set_station ok     0.2s  Radar KATX, stations KAWO, KBVS, KNUW; fetched jus
 call tick        ok     0.0s  Timer round. (next in 330s) ...
 call paths       ok     0.0s  radar 0.1.0 paths ...
 view loop        ok     0.0s  "Radar loop" span 1, 3 nodes
-view now         ok     0.0s  "Surface obs" span 1, 17 nodes
+view obs         ok     0.0s  "Surface obs" span 1, 17 nodes
 view stations_sheet ok  0.0s  "Stations" span 0, 29 nodes
 
 all 8 checks green in 0.9s — NOAA asked for real.
@@ -103,7 +103,7 @@ Add one entry to `plugins.entries` in the gateway's `config.json`:
   "args": ["conduit"],
   "timeout_seconds": 30,
   "page": "Weather",
-  "tiles": ["loop", "now"],
+  "tiles": ["loop", "obs"],
   "tick": { "tool": "tick", "every_seconds": 300 }
 }
 ```

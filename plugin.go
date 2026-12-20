@@ -64,8 +64,10 @@ const pluginGuide = `NOAA/NWS radar for home (default KATX, Camano Island) plus 
 - Observations are converted by unitCode to degF/mph/inHg/mi. A station that stopped reporting shows its reason as a row, never a zero.
 - Nothing here is gated: reads, fetches and station changes are all safe.`
 
-// tileViews are the views put on the home page.
-var tileViews = []string{"loop", "now"}
+// tileViews are the views put on the home page. The surface obs view
+// is "obs", never "now": Aegis takes a plugin view named "now" for a
+// music Now playing tile and runs the Ridgeline lines along it.
+var tileViews = []string{"loop", "obs"}
 
 // tools declares the manifest's tools.
 func (s *server) tools() []plugin.Tool {
@@ -100,8 +102,8 @@ func (s *server) views() []plugin.View {
 	return []plugin.View{
 		{Name: "loop", Title: "Radar loop", Description: "The animated radar loop of the site.", Span: 1, Column: 1,
 			Draw: func(v *plugin.ViewCall) (any, error) { return s.drawLoop(), nil }},
-		{Name: "now", Title: "Surface obs", Description: "Latest observations of the nearby ASOS stations.", Span: 1, Column: 2,
-			Draw: func(v *plugin.ViewCall) (any, error) { return s.drawNow(), nil }},
+		{Name: "obs", Title: "Surface obs", Description: "Latest observations of the nearby ASOS stations.", Span: 1, Column: 2,
+			Draw: func(v *plugin.ViewCall) (any, error) { return s.drawObs(), nil }},
 		{Name: "stations_sheet", Title: "Stations", Description: "Choose the radar site and the ASOS stations.", Sheet: true,
 			Draw: func(v *plugin.ViewCall) (any, error) { return s.drawStationsSheet(), nil }},
 	}
@@ -331,7 +333,7 @@ func (s *server) drawLoop() scene.Node {
 	return scene.VStack(8, title, img)
 }
 
-func (s *server) drawNow() scene.Node {
+func (s *server) drawObs() scene.Node {
 	st := s.stateForDraw(s.ctx)
 	kids := []scene.Node{}
 	// The headline figures, from the first station that reported.
