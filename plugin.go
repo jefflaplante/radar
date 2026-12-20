@@ -329,7 +329,12 @@ func (s *server) drawLoop() scene.Node {
 	if !st.Images.Modified.IsZero() {
 		title = scene.With(scene.Text(st.RadarID+" · "+agoText(st.Images.Modified, pluginNow()), "chip"), "tone", "accent")
 	}
-	img := scene.With(scene.Image(loopURL(st), "Animated radar loop of "+st.RadarID), "fit", "contain", "height", 260)
+	// No fixed height: the gateway writes the GIF's own size (600x550
+	// for RIDGE) into the node, so the loop takes the tile's full width
+	// and the height its shape calls for. A fixed height boxed it in and
+	// left bands either side on a 1-span tile. The client scales the GIF
+	// smoothly, so it softens a little when stretched but never blocks.
+	img := scene.Image(loopURL(st), "Animated radar loop of "+st.RadarID)
 	return scene.VStack(8, title, img)
 }
 
