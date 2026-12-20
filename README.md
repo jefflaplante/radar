@@ -137,3 +137,7 @@ ASOS station IDs are the four-letter ICAO codes (`KAWO`, `KBVS`, `KNUW`, …).
 - Radar imagery: NWS RIDGE2 (`openpath.nws.noaa.gov`), `<site>_loop.gif`
 - Observations: `api.weather.gov` stations endpoint (latest observation per
   station, name resolved from the station metadata and cached across fetches)
+
+## License
+
+[PolyForm Noncommercial 1.0.0](LICENSE): free to use, change and share for any noncommercial purpose.

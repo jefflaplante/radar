@@ -160,14 +160,6 @@ func appendHistory(h []HistoryPoint, o ObsState) []HistoryPoint {
 	return pruneHistory(append(h, HistoryPoint{At: o.When, TempF: *o.TempF}))
 }
 
-// stBool is a tiny helper for status lines.
-func stBool(b bool) string {
-	if b {
-		return "yes"
-	}
-	return "no"
-}
-
 // fmtF formats a temperature or a dash when there is none.
 func fmtF(v *float64) string {
 	if v == nil {
