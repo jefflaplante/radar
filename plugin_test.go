@@ -7,6 +7,7 @@ import (
 	"net/http/httptest"
 	"os"
 	"path/filepath"
+	"strings"
 
 	"testing"
 	"time"
@@ -273,5 +274,9 @@ func TestLoopSceneStable(t *testing.T) {
 	b2, _ := json.Marshal(second.Root)
 	if string(b1) != string(b2) {
 		t.Errorf("the loop scene changed between draws of one state:\n%s\n%s", b1, b2)
+	}
+	// The loop fills the tile's width: no fixed height boxes it in.
+	if strings.Contains(string(b1), `"height"`) {
+		t.Errorf("the loop image has a fixed height, so it cannot fill the tile's width: %s", b1)
 	}
 }
