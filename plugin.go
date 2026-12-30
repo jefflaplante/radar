@@ -55,14 +55,11 @@ func NewPlugin(ctx context.Context, dirFlag string) *plugin.Plugin {
 	return p
 }
 
-const pluginGuide = `NOAA/NWS radar for home (default KATX, Camano Island) plus ASOS observations nearby.
+const pluginGuide = `NOAA/NWS radar for home, plus observations of nearby ASOS stations.
 
-- radar_status says what the tiles show and when NOAA was last asked. Read it first.
-- radar_fetch refreshes the loop time and the stations' latest observations. Safe and cheap; needs no approval.
-- radar_set_station changes the radar site (a NEXRAD ID like KATX, KLGX, KOTX) or the ASOS list (like "KAWO,KBVS"). It changes only local state, and fetches right away.
-- The loop tile shows the animated GIF straight from NWS, one frame per volume scan (~4-6 min). The tile's address is tagged with the loop's own mtime, so the gateway refetches when NWS says the picture changed.
-- Observations are converted by unitCode to degF/mph/inHg/mi. A station that stopped reporting shows its reason as a row, never a zero.
-- Nothing here is gated: reads, fetches and station changes are all safe.`
+- radar_status says what the tiles show and when NOAA was last asked. Read it first. The loop itself is a picture on the tile, one frame per volume scan (~4-6 min).
+- A station that stopped reporting shows its reason, never a zero.
+- Everything here is safe: fetches and station changes touch only local state.`
 
 // tileViews are the views put on the home page. The surface obs view
 // is "obs", never "now": Aegis takes a plugin view named "now" for a
